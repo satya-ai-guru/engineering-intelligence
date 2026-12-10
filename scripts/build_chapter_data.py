@@ -4,6 +4,10 @@ import html
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from chapters_03_17_meta import CHAPTERS_03_17_META
 
 REPO_ROOT = "/home/antigravity/satya-ai-guru/engineering-intelligence"
 BOOK_DIR = "/tmp/book"
@@ -269,7 +273,7 @@ def make_callout_html(badge: str, title: str, body: str) -> str:
 
 def extract_case_study_cards(md_text: str) -> list:
     """Split 02_Case_Studies_and_Real_World_Examples.md into structured Case Study sections."""
-    sections = re.split(r"(?m)^##\s+(?=Case Study \d+[:\s])", md_text)
+    sections = re.split(r"(?m)^##\s+(?=Case Study \d+[:\s(])", md_text)
     cards = []
     for sec in sections[1:]:
         lines = sec.splitlines()
@@ -277,15 +281,19 @@ def extract_case_study_cards(md_text: str) -> list:
         # Stop before Cross-Case Synthesis or Verified References
         body_lines = []
         for ln in lines[1:]:
-            if re.match(r"^##\s+(Cross-Case|Verified)", ln.strip()):
+            if re.match(r"^##\s+(Cross-Case|Verified|Comparative|Targeted|References)", ln.strip()):
                 break
             body_lines.append(ln)
         body_md = "\n".join(body_lines).strip()
-        m = re.match(r"Case Study\s*(\d+)\s*:\s*([^—–-]+)[—–-]\s*(.*)", heading)
+        m = re.match(r"Case Study\s*(\d+)(?:\s*\([^)]*\))?\s*:\s*([^—–-]+)[—–-]\s*(.*)", heading)
         if m:
             num, company, subtitle = m.group(1), m.group(2).strip(), m.group(3).strip()
         else:
-            num, company, subtitle = str(len(cards) + 1), heading, ""
+            m2 = re.match(r"Case Study\s*(\d+)[^:]*:\s*(.*)", heading)
+            if m2:
+                num, company, subtitle = m2.group(1), m2.group(2).strip(), ""
+            else:
+                num, company, subtitle = str(len(cards) + 1), heading, ""
         body_html, _ = md_to_editorial_html(body_md, id_prefix=f"cs{num}", skip_first_h1=False)
         # Extract quick summary (first non-heading paragraph)
         summary = ""
@@ -556,25 +564,27 @@ LIVE_CHAPTERS_META = {
     }
 }
 
+LIVE_CHAPTERS_META.update(CHAPTERS_03_17_META)
+
 ALL_CHAPTERS_ROADMAP = [
     {"id": "00", "num": "Intro", "part": "Prologue", "partTitle": "Foundations", "title": "Engineering Intelligence: Transforming Developer Productivity in the Age of AI", "shortTitle": "Introduction: Engineering Intelligence", "status": "live"},
     {"id": "01", "num": "Ch 01", "part": "Part I", "partTitle": "Understanding Developer Productivity", "title": "The Productivity Paradox in Modern Engineering", "shortTitle": "The Productivity Paradox", "status": "live"},
     {"id": "02", "num": "Ch 02", "part": "Part I", "partTitle": "Understanding Developer Productivity", "title": "The Evolution of Developer Productivity", "shortTitle": "Evolution of Developer Productivity", "status": "live"},
-    {"id": "03", "num": "Ch 03", "part": "Part I", "partTitle": "Understanding Developer Productivity", "title": "What High-Performing Engineering Organizations Actually Measure", "shortTitle": "What High-Performing Orgs Measure", "status": "upcoming"},
-    {"id": "04", "num": "Ch 04", "part": "Part II", "partTitle": "Developer Experience & Platform Systems", "title": "The Hidden Cost of Developer Friction", "shortTitle": "Hidden Cost of Developer Friction", "status": "upcoming"},
-    {"id": "05", "num": "Ch 05", "part": "Part II", "partTitle": "Developer Experience & Platform Systems", "title": "Platform Engineering and Internal Developer Platforms", "shortTitle": "Platform Engineering & IDPs", "status": "upcoming"},
-    {"id": "06", "num": "Ch 06", "part": "Part II", "partTitle": "Developer Experience & Platform Systems", "title": "Engineering Flow: The Core of Productivity", "shortTitle": "Engineering Flow", "status": "upcoming"},
-    {"id": "07", "num": "Ch 07", "part": "Part III", "partTitle": "AI & The New Engineering Intelligence", "title": "How Artificial Intelligence Is Transforming Software Development", "shortTitle": "How AI Transforms Software Dev", "status": "upcoming"},
-    {"id": "08", "num": "Ch 08", "part": "Part III", "partTitle": "AI & The New Engineering Intelligence", "title": "From Copilots to AI Engineering Agents", "shortTitle": "From Copilots to AI Agents", "status": "upcoming"},
-    {"id": "09", "num": "Ch 09", "part": "Part III", "partTitle": "AI & The New Engineering Intelligence", "title": "The Rise of the AI Power User Developer", "shortTitle": "The AI Power User Developer", "status": "upcoming"},
-    {"id": "10", "num": "Ch 10", "part": "Part IV", "partTitle": "Adoption, Telemetry & AI Platforms", "title": "Building an AI Adoption Program for Engineering Teams", "shortTitle": "Building an AI Adoption Program", "status": "upcoming"},
-    {"id": "11", "num": "Ch 11", "part": "Part IV", "partTitle": "Adoption, Telemetry & AI Platforms", "title": "Building Engineering Intelligence Systems", "shortTitle": "Engineering Intelligence Systems", "status": "upcoming"},
-    {"id": "12", "num": "Ch 12", "part": "Part IV", "partTitle": "Adoption, Telemetry & AI Platforms", "title": "Building the AI-Powered Internal Developer Platform", "shortTitle": "The AI-Powered IDP", "status": "upcoming"},
-    {"id": "13", "num": "Ch 13", "part": "Part V", "partTitle": "Transformation & Playbook", "title": "Leading the Organizational Transformation", "shortTitle": "Leading Org Transformation", "status": "upcoming"},
-    {"id": "14", "num": "Ch 14", "part": "Part V", "partTitle": "Transformation & Playbook", "title": "Team Evolution, Next-Gen Engineers & Responsible AI", "shortTitle": "Team Evolution & Responsible AI", "status": "upcoming"},
-    {"id": "15", "num": "Ch 15", "part": "Part V", "partTitle": "Transformation & Playbook", "title": "The Playbook for Achieving 10x Engineering Productivity", "shortTitle": "The 10x Productivity Playbook", "status": "upcoming"},
-    {"id": "16", "num": "Ch 16", "part": "Part VI", "partTitle": "The AI-Native Future", "title": "The AI-Native Engineering Organization", "shortTitle": "The AI-Native Organization", "status": "upcoming"},
-    {"id": "17", "num": "Ch 17", "part": "Part VI", "partTitle": "The AI-Native Future", "title": "The Future of Software Engineering in the Age of AI", "shortTitle": "The Future of Software Engineering", "status": "upcoming"},
+    {"id": "03", "num": "Ch 03", "part": "Part I", "partTitle": "Understanding Developer Productivity", "title": "What High-Performing Engineering Organizations Actually Measure", "shortTitle": "What High-Performing Orgs Measure", "status": "live"},
+    {"id": "04", "num": "Ch 04", "part": "Part II", "partTitle": "Developer Experience & Platform Systems", "title": "The Hidden Cost of Developer Friction", "shortTitle": "Hidden Cost of Developer Friction", "status": "live"},
+    {"id": "05", "num": "Ch 05", "part": "Part II", "partTitle": "Developer Experience & Platform Systems", "title": "Platform Engineering and Internal Developer Platforms", "shortTitle": "Platform Engineering & IDPs", "status": "live"},
+    {"id": "06", "num": "Ch 06", "part": "Part II", "partTitle": "Developer Experience & Platform Systems", "title": "Engineering Flow: The Core of Productivity", "shortTitle": "Engineering Flow", "status": "live"},
+    {"id": "07", "num": "Ch 07", "part": "Part III", "partTitle": "AI & The New Engineering Intelligence", "title": "How Artificial Intelligence Is Transforming Software Development", "shortTitle": "How AI Transforms Software Dev", "status": "live"},
+    {"id": "08", "num": "Ch 08", "part": "Part III", "partTitle": "AI & The New Engineering Intelligence", "title": "From Copilots to AI Engineering Agents", "shortTitle": "From Copilots to AI Agents", "status": "live"},
+    {"id": "09", "num": "Ch 09", "part": "Part III", "partTitle": "AI & The New Engineering Intelligence", "title": "The Rise of the AI Power User Developer", "shortTitle": "The AI Power User Developer", "status": "live"},
+    {"id": "10", "num": "Ch 10", "part": "Part IV", "partTitle": "Adoption, Telemetry & AI Platforms", "title": "Building an AI Adoption Program for Engineering Teams", "shortTitle": "Building an AI Adoption Program", "status": "live"},
+    {"id": "11", "num": "Ch 11", "part": "Part IV", "partTitle": "Adoption, Telemetry & AI Platforms", "title": "Building Engineering Intelligence Systems", "shortTitle": "Engineering Intelligence Systems", "status": "live"},
+    {"id": "12", "num": "Ch 12", "part": "Part IV", "partTitle": "Adoption, Telemetry & AI Platforms", "title": "Building the AI-Powered Internal Developer Platform", "shortTitle": "The AI-Powered IDP", "status": "live"},
+    {"id": "13", "num": "Ch 13", "part": "Part V", "partTitle": "Transformation & Playbook", "title": "Leading the Organizational Transformation", "shortTitle": "Leading Org Transformation", "status": "live"},
+    {"id": "14", "num": "Ch 14", "part": "Part V", "partTitle": "Transformation & Playbook", "title": "Team Evolution, Next-Gen Engineers & Responsible AI", "shortTitle": "Team Evolution & Responsible AI", "status": "live"},
+    {"id": "15", "num": "Ch 15", "part": "Part V", "partTitle": "Transformation & Playbook", "title": "The Playbook for Achieving 10x Engineering Productivity", "shortTitle": "The 10x Productivity Playbook", "status": "live"},
+    {"id": "16", "num": "Ch 16", "part": "Part VI", "partTitle": "The AI-Native Future", "title": "The AI-Native Engineering Organization", "shortTitle": "The AI-Native Organization", "status": "live"},
+    {"id": "17", "num": "Ch 17", "part": "Part VI", "partTitle": "The AI-Native Future", "title": "The Future of Software Engineering in the Age of AI", "shortTitle": "The Future of Software Engineering", "status": "live"},
 ]
 
 
@@ -583,6 +593,8 @@ def main():
         drive_folders = json.load(f)
 
     manifest_chapters = []
+    total_research_words = 0
+    total_case_studies = 0
     for item in ALL_CHAPTERS_ROADMAP:
         cid = item["id"]
         entry = dict(item)
@@ -637,6 +649,8 @@ def main():
 
             research_words = sum(len(x.split()) for x in [research_md, cases_md, frameworks_md, visual_md])
             narrative_words = len(draft_md.split())
+            total_research_words += research_words
+            total_case_studies += len(cases_cards)
             folder_id = drive_folders[slug]["folder_id"]
 
             chapter_obj = {
@@ -670,13 +684,14 @@ def main():
             with open(out_path, "w", encoding="utf-8") as out_f:
                 out_f.write(f"window.EI_CHAPTERS = window.EI_CHAPTERS || {{}};\n")
                 out_f.write(f"window.EI_CHAPTERS['{cid}'] = {json.dumps(chapter_obj, ensure_ascii=False)};\n")
-            print(f"Built {out_path} ({os.path.getsize(out_path):,} B, {len(cases_cards)} case studies, {research_words:,} research words)")
+            print(f"Built ch{cid}.js ({os.path.getsize(out_path):,} B, {len(cases_cards)} cases, {research_words:,} words)")
 
             entry.update({
                 "subtitle": meta["subtitle"],
                 "readTime": meta["readTime"],
                 "researchWords": research_words,
                 "narrativeWords": narrative_words,
+                "caseCount": len(cases_cards),
                 "keyStats": meta["keyStats"],
                 "executiveMandate": meta["executiveMandate"],
                 "heroFigure": meta["figures"][0]["src"],
@@ -688,16 +703,19 @@ def main():
         "bookTitle": "Engineering Intelligence",
         "bookSubtitle": "A Blueprint for 10x Developer Productivity in the Age of AI",
         "author": "Satya Gunampalli",
-        "edition": "Interactive Executive Living Book · Preview Release (Intro & Chapters 1–2)",
+        "edition": "Interactive Executive Living Book · Complete 18-Chapter Edition",
         "driveRootUrl": "https://drive.google.com/drive/folders/1Jife2FlaF3L9Z8O0wwBeoyrL4XniqoRB",
-        "liveChapterIds": ["00", "01", "02"],
+        "liveChapterIds": [f"{i:02d}" for i in range(18)],
         "totalChapters": 18,
+        "totalResearchWords": total_research_words,
+        "totalCaseStudies": total_case_studies,
+        "totalFigures": 36,
         "chapters": manifest_chapters,
     }
     manifest_path = os.path.join(REPO_ROOT, "data", "book-manifest.js")
     with open(manifest_path, "w", encoding="utf-8") as mf:
         mf.write(f"window.EI_MANIFEST = {json.dumps(manifest, ensure_ascii=False, indent=2)};\n")
-    print(f"Built {manifest_path} ({os.path.getsize(manifest_path):,} B)")
+    print(f"\nBuilt book-manifest.js ({os.path.getsize(manifest_path):,} B) | 18 chapters, {total_research_words:,} research words, {total_case_studies} case studies, 36 figures!")
 
 
 if __name__ == "__main__":

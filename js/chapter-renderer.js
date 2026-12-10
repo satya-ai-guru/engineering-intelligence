@@ -190,8 +190,8 @@
                 <div class="pager-title">${next.num}: ${next.shortTitle}</div>
               </a>`
             : `<a href="mandates.html" class="pager-card next" style="border-color:var(--mandate-border);background:var(--mandate-bg);">
-                <div class="pager-dir" style="color:var(--mandate-accent);">Review All Leadership Actions →</div>
-                <div class="pager-title">Executive Mandate Hub (Chapters 0–2)</div>
+                <div class="pager-dir" style="color:var(--mandate-accent);">Review All 18 Leadership Actions →</div>
+                <div class="pager-title">Executive Mandate Hub (All 18 Chapters)</div>
               </a>`
         }
       </nav>`;
@@ -228,7 +228,7 @@
           <span>${ch.part} · ${ch.partTitle}</span>
           <span>•</span>
           <span>${ch.chapterLabel}</span>
-          <span class="pill-live">LIVE PREVIEW</span>
+          <span class="pill-live">COMPLETE DOSSIER</span>
         </div>
         <h1>${ch.title}</h1>
         <p class="chapter-subtitle">${ch.subtitle}</p>
