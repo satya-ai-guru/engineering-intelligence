@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter Reader — Engineering Intelligence</title>
+  <meta name="description" content="Read chapters of Engineering Intelligence with highlighted Executive Mandates, deep research dossiers, enterprise case studies, interactive tools, and custom diagrams." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress"></div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" class="mobile-menu-btn" id="mobile-sidebar-toggle" aria-label="Toggle chapter menu">☰ Chapters</button>
+        <a href="index.html" class="brand">
+          <span class="brand-mark">EI</span>
+          <span class="brand-text">
+            <span class="brand-title">Engineering Intelligence</span>
+            <span class="brand-sub">Interactive Living Book</span>
+          </span>
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Overview</a>
+        <a href="mandates.html" class="nav-link mandate-nav">★ Executive Mandates</a>
+        <a href="chapter.html?ch=00" class="nav-link" id="nav-ch-00">Intro</a>
+        <a href="chapter.html?ch=01" class="nav-link" id="nav-ch-01">Chapter 1</a>
+        <a href="chapter.html?ch=02" class="nav-link" id="nav-ch-02">Chapter 2</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn-switcher" data-open-switcher aria-label="Open chapter switcher">
+          <span>All 18 Chapters</span>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <!-- Left Column: Full 18-Chapter Book Navigator -->
+    <aside class="book-sidebar" id="book-sidebar" aria-label="Book table of contents"></aside>
+
+    <!-- Center Column: Main Editorial Reading & Research Workspace -->
+    <main class="reader-main" id="chapter-root">
+      <div style="padding:60px 0;text-align:center;color:var(--ink-muted);">Loading chapter...</div>
+    </main>
+
+    <!-- Right Column: Sticky On-This-Page TOC & Quick Artifacts -->
+    <aside class="toc-rail" aria-label="On this page">
+      <div class="toc-heading">On This Page</div>
+      <ul class="toc-list" id="toc-list"></ul>
+      <div class="rail-artifact-card" id="rail-artifacts"></div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>© 2026 Satya Gunampalli · Engineering Intelligence: A Blueprint for 10x Developer Productivity in the Age of AI</span>
+        <span><a href="mandates.html" style="color:#FCD34D;">★ View All Executive Mandates</a> &nbsp;·&nbsp; <a href="index.html" style="color:#E2E8F0;">Book Overview</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/book-manifest.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/interactive-tools.js"></script>
+  <script src="js/chapter-renderer.js"></script>
+  <script>
+    (function () {
+      const ch = new URLSearchParams(window.location.search).get("ch") || "00";
+      const navEl = document.getElementById("nav-ch-" + ch);
+      if (navEl) navEl.classList.add("active");
+    })();
+  </script>
+</body>
+</html>

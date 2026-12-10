@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering Intelligence — A Blueprint for 10x Developer Productivity in the Age of AI</title>
+  <meta name="description" content="An interactive executive living book by Satya Gunampalli: deep research, enterprise case studies, executive mandates, and diagnostic playbooks for 10x engineering productivity in the age of AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress"></div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">EI</span>
+        <span class="brand-text">
+          <span class="brand-title">Engineering Intelligence</span>
+          <span class="brand-sub">Blueprint for 10x Developer Productivity</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link active">Overview</a>
+        <a href="mandates.html" class="nav-link mandate-nav">★ Executive Mandates</a>
+        <a href="chapter.html?ch=00" class="nav-link">Intro</a>
+        <a href="chapter.html?ch=01" class="nav-link">Chapter 1</a>
+        <a href="chapter.html?ch=02" class="nav-link">Chapter 2</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn-switcher" data-open-switcher aria-label="Open chapter switcher">
+          <span>All 18 Chapters</span>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-edition">Interactive Executive Living Book · Preview Edition (Intro &amp; Chapters 1–2)</div>
+          <h1>Engineering Intelligence</h1>
+          <p class="hero-subtitle">A Blueprint for 10x Developer Productivity in the Age of AI — uniting deep empirical research, real-world case studies, interactive diagnostics, and clear executive mandates.</p>
+          <div class="hero-byline">
+            <span>By <strong>Satya Gunampalli</strong></span>
+            <span>·</span>
+            <span>4-Pillar Operating Model</span>
+            <span>·</span>
+            <span>18-Chapter Architecture</span>
+          </div>
+          <div class="hero-actions">
+            <a href="chapter.html?ch=00" class="btn btn-primary" id="cta-start-reading">Start Reading: Introduction →</a>
+            <a href="mandates.html" class="btn btn-mandate" id="cta-exec-mandates">★ View Executive Mandates</a>
+            <a href="#roadmap" class="btn btn-secondary">18-Chapter Blueprint</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <div class="hero-stat-val">3 / 18 Live</div>
+              <div class="hero-stat-lbl">Intro, Ch. 1 &amp; Ch. 2 ready for review</div>
+            </div>
+            <div>
+              <div class="hero-stat-val">28,653</div>
+              <div class="hero-stat-lbl">Verified research words compiled</div>
+            </div>
+            <div>
+              <div class="hero-stat-val">12 Cases · 6 Figs</div>
+              <div class="hero-stat-lbl">Plus 5 interactive executive tools</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="hero-showcase-img" data-lightbox-src="assets/images/ch00/fig1_engineering_intelligence_model.png" data-lightbox-title="Figure 0.1: The Engineering Intelligence Model" data-lightbox-caption="Four interlocking pillars—Human Creativity & Judgment, Internal Developer Platform, AI Agents & Copilots, and Telemetry & Flow Intelligence—driving compounding 10x leverage.">
+            <img src="assets/images/ch00/fig1_engineering_intelligence_model.png" alt="The Engineering Intelligence Model: four interlocking pillars feeding 10x Engineering Intelligence" />
+          </div>
+          <div class="hero-showcase-caption">
+            <div>
+              <strong>Figure 0.1 · The Engineering Intelligence Model</strong>
+              <span>The 4-pillar flywheel anchoring all 18 chapters. Click diagram to expand.</span>
+            </div>
+            <a href="chapter.html?ch=00#frameworks" class="btn btn-secondary btn-sm" style="flex-shrink:0;">Score Your Org</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlighted Executive Mandate Strip -->
+    <section class="mandate-band" aria-labelledby="mandate-strip-title">
+      <div class="container">
+        <div class="section-kicker mandate">★ Highlighted for CTOs, VPs of Engineering, CEOs &amp; Boards</div>
+        <h2 class="section-title" id="mandate-strip-title">The Executive Mandate: What Leaders Must Implement First</h2>
+        <p class="section-lead">Every chapter opens with an unmistakable Executive Mandate dossier translating empirical research into concrete 30-to-90-day leadership actions, owners, and anti-patterns to eliminate immediately.</p>
+        <div class="mandate-cards-grid" id="home-mandates-grid"></div>
+      </div>
+    </section>
+
+    <!-- Live Preview Chapters (First 3 Chapters) -->
+    <section class="section" id="live-chapters">
+      <div class="container">
+        <div class="section-kicker">Preview Release · First 3 Chapters Live</div>
+        <h2 class="section-title">Explore the Live Chapters</h2>
+        <p class="section-lead">Read the complete narrative interwoven with high-resolution figures, switch seamlessly to Deep Research &amp; verified data tables, inspect enterprise case studies, or run the interactive executive diagnostics.</p>
+        <div class="live-chapters-grid" id="live-chapters-grid"></div>
+      </div>
+    </section>
+
+    <!-- How Each Chapter Is Designed -->
+    <section class="section" id="chapter-design" style="background:var(--bg-surface);">
+      <div class="container">
+        <div class="section-kicker">Editorial System Architecture</div>
+        <h2 class="section-title">How Every Chapter Unifies Manuscript, Research &amp; Artifacts</h2>
+        <p class="section-lead">Instead of overwhelming readers with a 10,000-word wall of text, every chapter uses a consistent 5-layer reading workspace that keeps the book effortless to read while putting 100% of each folder's research and visuals one click away.</p>
+        <div class="layers-grid">
+          <div class="layer-card is-mandate">
+            <div class="layer-num">PINNED TOP · ALWAYS VISIBLE</div>
+            <h4>★ Executive Mandate</h4>
+            <p>Core leadership imperative, 4 concrete 30/90-day actions with owners &amp; target signals, Stop→Start directives, and a Board anchor metric.</p>
+          </div>
+          <div class="layer-card">
+            <div class="layer-num">LAYER 01 · DEFAULT VIEW</div>
+            <h4>Chapter Narrative</h4>
+            <p>Publication-typeset manuscript (70ch optimal reading width) with inline custom figures, zoom lightbox, and empirical Research Spotlights.</p>
+          </div>
+          <div class="layer-card">
+            <div class="layer-num">LAYER 02 · EVIDENCE</div>
+            <h4>Deep Research &amp; Data</h4>
+            <p>Complete empirical synthesis, responsive benchmark tables (DORA, METR, Stripe, GitClear, DX), counterarguments, and clickable references.</p>
+          </div>
+          <div class="layer-card">
+            <div class="layer-num">LAYER 03 · PROOF</div>
+            <h4>Case Studies</h4>
+            <p>Interactive company dossier selector (4 real enterprises per chapter) detailing context, architectural intervention, metrics, and lessons.</p>
+          </div>
+          <div class="layer-card">
+            <div class="layer-num">LAYERS 04–05 · ACTION</div>
+            <h4>Interactive Tools &amp; Figures</h4>
+            <p>Working diagnostic scorecards, calculators, copy-ready Board memo templates, high-DPI figure gallery, and direct Drive folder links.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Role-Based Executive Fast-Track -->
+    <section class="section" id="role-guide">
+      <div class="container">
+        <div class="section-kicker">Personalized Navigation</div>
+        <h2 class="section-title">Fast-Track Reading Paths by Leadership Role</h2>
+        <p class="section-lead">Select your role to see your highest-leverage path across the 18-chapter blueprint and jump straight into the live chapters built for your mandate.</p>
+        <div class="role-tabs" id="home-role-tabs"></div>
+        <div class="role-panel" id="home-role-panel"></div>
+      </div>
+    </section>
+
+    <!-- Full 18-Chapter Book Blueprint Roadmap -->
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section-kicker">Complete Book Blueprint · Prologue + Parts I–VI</div>
+        <h2 class="section-title">Full 18-Chapter Architecture Roadmap</h2>
+        <p class="section-lead">All 18 chapter folders (~177,000 research words &amp; 36 diagrams) are complete in Google Drive. Chapters 0–2 are live below for layout review; Chapters 3–17 will compile directly into this same architecture upon approval.</p>
+        <div class="roadmap-parts" id="roadmap-parts"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Engineering Intelligence</div>
+          <p>A Blueprint for 10x Developer Productivity in the Age of AI by Satya Gunampalli. Built as an open-architecture living book uniting empirical research, case studies, interactive leadership diagnostics, and visual models.</p>
+        </div>
+        <div>
+          <h5>Live Chapters</h5>
+          <ul class="footer-links">
+            <li><a href="chapter.html?ch=00">Introduction: Engineering Intelligence</a></li>
+            <li><a href="chapter.html?ch=01">Chapter 1: The Productivity Paradox</a></li>
+            <li><a href="chapter.html?ch=02">Chapter 2: Evolution of Productivity</a></li>
+            <li><a href="mandates.html">★ Executive Mandate Hub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Interactive Tools &amp; Source</h5>
+          <ul class="footer-links">
+            <li><a href="chapter.html?ch=00#frameworks">Level 1–5 Readiness Scorecard</a></li>
+            <li><a href="chapter.html?ch=01#frameworks">Productivity Paradox Audit &amp; Brooks Calc</a></li>
+            <li><a href="chapter.html?ch=02#frameworks">Era Maturity Matrix &amp; Bottleneck Sim</a></li>
+            <li><a href="https://drive.google.com/drive/folders/1Jife2FlaF3L9Z8O0wwBeoyrL4XniqoRB" target="_blank" rel="noopener noreferrer">Source Google Drive Folder ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Satya Gunampalli · Engineering Intelligence Living Book</span>
+        <span>Press ⌘K / Ctrl+K anywhere to switch chapters</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/book-manifest.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const m = window.EI_MANIFEST;
+      if (!m) return;
+      const liveChapters = m.chapters.filter((c) => c.status === "live");
+
+      // 1. Render Executive Mandate Summary Cards
+      document.getElementById("home-mandates-grid").innerHTML = liveChapters
+        .map((c) => {
+          const em = c.executiveMandate;
+          return `
+            <article class="mandate-summary-card">
+              <div class="mandate-ch-tag">${c.num} · Executive Mandate</div>
+              <h3>${em.headline}</h3>
+              <p>${em.coreImperative}</p>
+              <ul class="mandate-mini-list">
+                ${em.actions.slice(0, 3).map((a) => `<li><strong>${a.title}</strong> (${a.timeframe})</li>`).join("")}
+              </ul>
+              <div class="mandate-card-footer">
+                <a href="chapter.html?ch=${c.id}#executive-mandate" style="color:var(--mandate-strong);">Read Full Mandate →</a>
+                <a href="chapter.html?ch=${c.id}#frameworks" style="color:var(--cobalt);">Run Diagnostic ⚙</a>
+              </div>
+            </article>`;
+        })
+        .join("");
+
+      // 2. Render Live Chapters Grid
+      document.getElementById("live-chapters-grid").innerHTML = liveChapters
+        .map((c) => `
+          <article class="chapter-feature-card">
+            <div class="chapter-card-thumb">
+              <img src="${c.heroFigure}" alt="${c.shortTitle} primary diagram" loading="lazy" />
+            </div>
+            <div class="chapter-card-body">
+              <div class="chapter-meta-row">
+                <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--cobalt);">${c.num.toUpperCase()} · ${c.part.toUpperCase()}</span>
+                <span class="pill-live">LIVE</span>
+              </div>
+              <h3>${c.title}</h3>
+              <p>${c.subtitle}</p>
+              <div class="chapter-artifacts-row">
+                <span class="artifact-tag">${c.researchWords.toLocaleString()} words</span>
+                <span class="artifact-tag">4 Docs</span>
+                <span class="artifact-tag">4 Case Studies</span>
+                <span class="artifact-tag">2 Figures</span>
+                <span class="artifact-tag">Interactive Tool</span>
+              </div>
+              <div class="chapter-card-actions">
+                <a href="chapter.html?ch=${c.id}" class="btn btn-primary btn-sm" style="flex:1;">Read Chapter →</a>
+                <a href="chapter.html?ch=${c.id}#frameworks" class="btn btn-secondary btn-sm">Tools</a>
+              </div>
+            </div>
+          </article>`)
+        .join("");
+
+      // 3. Render Role-Based Fast-Track
+      const roles = [
+        {
+          id: "cto",
+          label: "CTO / VP Engineering / CIO",
+          challenge: "Proving AI ROI to the Board, avoiding failed tool spend, and aligning multi-quarter engineering transformation.",
+          advice: "Begin with the Introduction's 4-Pillar Model and Readiness Scorecard, then use Chapter 1's J-Curve Board Briefing Memo to secure protected platform capacity before scaling AI across legacy pipelines.",
+          steps: [
+            { label: "Intro · 4-Pillar Model", href: "chapter.html?ch=00", live: true },
+            { label: "Ch 1 · Paradox & J-Curve", href: "chapter.html?ch=01", live: true },
+            { label: "Ch 2 · Era Maturity", href: "chapter.html?ch=02", live: true },
+            { label: "Ch 10–11 · Adoption & EI", live: false },
+            { label: "Ch 15–16 · 10x Playbook", live: false }
+          ],
+          cta: { label: "Open Executive Mandate Hub →", href: "mandates.html" }
+        },
+        {
+          id: "em",
+          label: "Engineering Manager / Director",
+          challenge: "Removing day-to-day team friction, protecting maker focus time, and preventing PR review queues from exploding under AI.",
+          advice: "Use Chapter 1's Brooks's Law Calculator and Complexity Tax Audit to diagnose team drag, then run Chapter 2's Bottleneck Migration Simulator before rolling out coding assistants.",
+          steps: [
+            { label: "Ch 1 · Complexity Taxes", href: "chapter.html?ch=01", live: true },
+            { label: "Ch 2 · Bottleneck Migration", href: "chapter.html?ch=02", live: true },
+            { label: "Ch 3–4 · Metrics & Friction", live: false },
+            { label: "Ch 6 · Flow", live: false },
+            { label: "Ch 9 · AI Power Users", live: false }
+          ],
+          cta: { label: "Run Ch. 1 Paradox Audit →", href: "chapter.html?ch=01#frameworks" }
+        },
+        {
+          id: "platform",
+          label: "Platform & DevOps Leader",
+          challenge: "Lowering Kubernetes/cloud cognitive load and building safe self-service rails for both human engineers and coding agents.",
+          advice: "Anchor your platform investment case in the Introduction's Stripe & Google proofs and Chapter 2's Microsoft 1ES / Netflix Paved Road case studies demonstrating why IDP quality gates AI ROI.",
+          steps: [
+            { label: "Intro · Stripe & Google Cases", href: "chapter.html?ch=00#cases", live: true },
+            { label: "Ch 2 · Netflix & MS 1ES", href: "chapter.html?ch=02#cases", live: true },
+            { label: "Ch 5 · Platform & IDP", live: false },
+            { label: "Ch 8 · AI Agents", live: false },
+            { label: "Ch 12 · AI-Powered IDP", live: false }
+          ],
+          cta: { label: "Explore Ch. 2 Platform Cases →", href: "chapter.html?ch=02#cases" }
+        },
+        {
+          id: "devex",
+          label: "DevEx & Productivity Lead",
+          challenge: "Replacing vanity LOC/commit KPIs with balanced DORA, SPACE, DevEx, and AI Utilization/Impact/Cost telemetry.",
+          advice: "Study Chapter 1's Goodhart's Law & METR 39-point perception gap evidence and Chapter 2's 5-stage Measurement Evolution (LOC → DORA → SPACE → DevEx → Engineering Intelligence).",
+          steps: [
+            { label: "Intro · METR & DX Framework", href: "chapter.html?ch=00#research", live: true },
+            { label: "Ch 1 · Goodhart's Law", href: "chapter.html?ch=01#research", live: true },
+            { label: "Ch 2 · 5 Measurement Eras", href: "chapter.html?ch=02#research", live: true },
+            { label: "Ch 3 · What Orgs Measure", live: false },
+            { label: "Ch 11 · EI Data Platform", live: false }
+          ],
+          cta: { label: "Inspect Ch. 2 Measurement Evolution →", href: "chapter.html?ch=02#research" }
+        },
+        {
+          id: "staff",
+          label: "Staff Engineer & Architect",
+          challenge: "Preserving architectural coherence, avoiding microservices sprawl, and evolving from syntax producer to AI systems orchestrator.",
+          advice: "Review Chapter 1's Amazon Prime Video & Twilio Segment architectural consolidation cases and Chapter 2's Brooks 'No Silver Bullet' synthesis on essential vs. accidental complexity.",
+          steps: [
+            { label: "Ch 1 · Prime Video & Segment", href: "chapter.html?ch=01#cases", live: true },
+            { label: "Ch 2 · Abstraction Waves", href: "chapter.html?ch=02", live: true },
+            { label: "Ch 7–9 · AI Dev & Agents", live: false },
+            { label: "Ch 14 & 17 · Future Craft", live: false }
+          ],
+          cta: { label: "Read Ch. 1 Architecture Cases →", href: "chapter.html?ch=01#cases" }
+        }
+      ];
+
+      const roleTabs = document.getElementById("home-role-tabs");
+      const rolePanel = document.getElementById("home-role-panel");
+      const showRole = (id) => {
+        const r = roles.find((x) => x.id === id) || roles[0];
+        roleTabs.querySelectorAll(".role-tab").forEach((b) => b.classList.toggle("active", b.dataset.rid === r.id));
+        rolePanel.innerHTML = `
+          <div>
+            <div class="section-kicker" style="margin-bottom:6px;">Role Mandate &amp; Starting Point</div>
+            <h3>${r.label}</h3>
+            <p><strong>Primary Challenge:</strong> ${r.challenge}</p>
+            <p>${r.advice}</p>
+            <a href="${r.cta.href}" class="btn btn-primary btn-sm">${r.cta.label}</a>
+          </div>
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-subtle);margin-bottom:10px;">Recommended Reading Sequence</div>
+            <div class="role-path">
+              ${r.steps
+                .map((s) =>
+                  s.live
+                    ? `<a href="${s.href}" class="path-step live-step">${s.label} →</a>`
+                    : `<span class="path-step">${s.label}</span>`
+                )
+                .join("")}
+            </div>
+          </div>`;
+      };
+      roleTabs.innerHTML = roles
+        .map((r, i) => `<button type="button" class="role-tab ${i === 0 ? "active" : ""}" data-rid="${r.id}">${r.label}</button>`)
+        .join("");
+      roleTabs.querySelectorAll(".role-tab").forEach((b) => b.addEventListener("click", () => showRole(b.dataset.rid)));
+      showRole(roles[0].id);
+
+      // 4. Render Full 18-Chapter Roadmap grouped by Part
+      const parts = [];
+      const seen = new Map();
+      m.chapters.forEach((ch) => {
+        const key = `${ch.part}::${ch.partTitle}`;
+        if (!seen.has(key)) {
+          const p = { part: ch.part, partTitle: ch.partTitle, items: [] };
+          seen.set(key, p);
+          parts.push(p);
+        }
+        seen.get(key).items.push(ch);
+      });
+      document.getElementById("roadmap-parts").innerHTML = parts
+        .map(
+          (p) => `
+        <div class="part-block">
+          <div class="part-header">
+            <div>
+              <div class="part-label">${p.part}</div>
+              <div class="part-name">${p.partTitle}</div>
+            </div>
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-subtle);">${p.items.length} ${p.items.length === 1 ? "Section" : "Chapters"}</span>
+          </div>
+          <ul class="part-list">
+            ${p.items
+              .map((ch) => {
+                const live = ch.status === "live";
+                return `
+                <li class="part-item ${live ? "is-live" : "is-upcoming"}">
+                  <div class="part-item-left">
+                    <span class="part-item-num">${ch.num}</span>
+                    ${live ? `<a href="chapter.html?ch=${ch.id}">${ch.title}</a>` : `<span>${ch.title}</span>`}
+                  </div>
+                  <span class="${live ? "pill-live" : "pill-upcoming"}">${live ? "LIVE" : "UP NEXT"}</span>
+                </li>`;
+              })
+              .join("")}
+          </ul>
+        </div>`
+        )
+        .join("");
+    })();
+  </script>
+</body>
+</html>

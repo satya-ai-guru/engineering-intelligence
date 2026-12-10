@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Executive Mandate Hub — Engineering Intelligence</title>
+  <meta name="description" content="Actionable C-Suite and VP Engineering mandates extracted from Engineering Intelligence — concrete 30/90-day leadership moves, Stop→Start directives, and Board anchor metrics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress"></div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">EI</span>
+        <span class="brand-text">
+          <span class="brand-title">Engineering Intelligence</span>
+          <span class="brand-sub">Executive Implementation Hub</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Overview</a>
+        <a href="mandates.html" class="nav-link mandate-nav active">★ Executive Mandates</a>
+        <a href="chapter.html?ch=00" class="nav-link">Intro</a>
+        <a href="chapter.html?ch=01" class="nav-link">Chapter 1</a>
+        <a href="chapter.html?ch=02" class="nav-link">Chapter 2</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn-switcher" data-open-switcher aria-label="Open chapter switcher">
+          <span>All 18 Chapters</span>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="mandate-band" style="padding:48px 0 36px;">
+      <div class="container">
+        <div class="section-kicker mandate">★ C-Suite, VP Engineering &amp; Board Implementation Ledger</div>
+        <h1 style="font-size:clamp(32px,4vw,46px);font-weight:600;margin-bottom:12px;">The Executive Mandate Hub</h1>
+        <p class="section-lead" style="margin-bottom:24px;">Every chapter of <em>Engineering Intelligence</em> distills deep empirical research into non-negotiable leadership actions. Filter by leadership role below to inspect what your organization must stop doing, start implementing, and measure within 30 to 90 days.</p>
+
+        <div class="mandate-filter-bar" id="mandate-filters" role="group" aria-label="Filter mandates by executive role">
+          <button type="button" class="role-tab active" data-role="ALL">All Live Mandates (Intro &amp; Ch. 1–2)</button>
+          <button type="button" class="role-tab" data-role="CEO / Board">CEO / Board</button>
+          <button type="button" class="role-tab" data-role="CTO / VP Eng">CTO / VP Engineering</button>
+          <button type="button" class="role-tab" data-role="Engineering Managers">Engineering Managers</button>
+          <button type="button" class="role-tab" data-role="Platform & DevEx">Platform &amp; DevEx</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:40px;">
+      <div class="container" id="mandates-ledger"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>© 2026 Satya Gunampalli · Engineering Intelligence Executive Mandate Hub</span>
+        <span><a href="chapter.html?ch=00" style="color:#E2E8F0;">Read Introduction →</a> &nbsp;·&nbsp; <a href="index.html" style="color:#E2E8F0;">Book Overview</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/book-manifest.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const m = window.EI_MANIFEST;
+      if (!m) return;
+      const live = m.chapters.filter((c) => c.status === "live");
+      const ledger = document.getElementById("mandates-ledger");
+
+      function render(roleFilter) {
+        const filtered =
+          roleFilter === "ALL"
+            ? live
+            : live.filter((c) => (c.executiveMandate.roles || []).includes(roleFilter));
+
+        ledger.innerHTML = filtered
+          .map((c) => {
+            const em = c.executiveMandate;
+            return `
+            <article class="mandate-dossier" style="margin-bottom:32px;">
+              <div class="mandate-dossier-top">
+                <div class="mandate-eyebrow">
+                  <span>★ ${c.num} · ${c.shortTitle}</span>
+                </div>
+                <div class="mandate-roles">
+                  ${em.roles.map((r) => `<span class="role-chip">${r}</span>`).join("")}
+                </div>
+              </div>
+              <h2>${em.headline}</h2>
+              <p class="mandate-imperative">${em.coreImperative}</p>
+              <div class="mandate-actions-grid">
+                ${em.actions
+                  .map(
+                    (a) => `
+                  <div class="mandate-action-item">
+                    <div class="mandate-action-head">
+                      <span class="mandate-action-owner">${a.owner}</span>
+                      <span class="mandate-action-time">${a.timeframe}</span>
+                    </div>
+                    <h4>${a.title}</h4>
+                    <p>${a.detail}</p>
+                    <div class="mandate-signal">Target Signal: ${a.signal}</div>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+              <div class="stop-start-grid">
+                <div class="stop-box"><strong>Stop Doing</strong>${em.stopDoing}</div>
+                <div class="start-box"><strong>Start Implementing</strong>${em.startDoing}</div>
+              </div>
+              <div class="mandate-board-anchor" style="margin-bottom:16px;">
+                <strong>Board Anchor</strong>
+                <span>${em.boardAnchor}</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <a href="chapter.html?ch=${c.id}" class="btn btn-primary btn-sm">Read Full Chapter →</a>
+                <a href="chapter.html?ch=${c.id}#frameworks" class="btn btn-mandate btn-sm">Launch Interactive Diagnostic ⚙</a>
+                <a href="chapter.html?ch=${c.id}#cases" class="btn btn-secondary btn-sm">View 4 Case Studies</a>
+                <a href="chapter.html?ch=${c.id}#research" class="btn btn-secondary btn-sm">Inspect Empirical Data</a>
+              </div>
+            </article>`;
+          })
+          .join("");
+      }
+
+      document.querySelectorAll("#mandate-filters .role-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#mandate-filters .role-tab").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          render(btn.dataset.role);
+        });
+      });
+
+      render("ALL");
+    })();
+  </script>
+</body>
+</html>
